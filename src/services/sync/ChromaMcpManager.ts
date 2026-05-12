@@ -105,11 +105,6 @@ export class ChromaMcpManager {
     const spawnEnvironment = this.getSpawnEnv();
     getSupervisor().assertCanSpawn('chroma mcp');
 
-    // `uvx` is a native binary on all platforms (installed by uv).
-    // Avoid cmd.exe on Windows because its I/O redirection operators
-    // (<, >, &, |) interfere with uvx arguments like --with protobuf<7
-    // (issue #2438).  MCP SDK already sets shell: false so direct
-    // spawn works everywhere.
     const uvxSpawnCommand = 'uvx';
     const uvxSpawnArgs = commandArgs;
 
